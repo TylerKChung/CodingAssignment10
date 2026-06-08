@@ -67,3 +67,15 @@ function renderLoot() {
     // Replaces the lootTable with the output data
     lootTable.innerHTML = output;
 }
+
+
+/* 
+Debugging Reflection:
+I set a breakpoint inside the addLoot click event handler at the line where the loot object is pushed into the array.
+Before the push operation, the loot array did not contain the newly entered item, 
+however, after stepping over that line, I observed that the loot array immediately updated with the new object.
+This showed that the state changes occur at the moment the array is mutated.
+I then observed that the interface did not update at the same moment as the state change.
+Instead, the UI updated after the renderLoot() function was executed.
+This demonstrated that state updates first, and the screen only updates when the DOM is explicitly re-rendered based on the updated state.
+*/
